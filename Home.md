@@ -51,7 +51,9 @@ Dataproc cluster creation : Change the values as per the quest
 gcloud dataproc clusters create cluster-af51 --region us-west1 --zone us-west1-a --master-machine-type e2-standard-2 --master-boot-disk-size 500 --num-workers 2 --worker-machine-type e2-standard-2 --worker-boot-disk-size 500 --num-secondary-workers 2 --secondary-worker-boot-disk-type --secondary-worker-boot-disk-size 0 --num-secondary-worker-local-ssds null --image-version 2.1-debian11 --secondary-worker-type preemptible --project ProjectID
 
 
-//Once created the cluster, go to the Dataproc cluster's details, then navigate to 'VM Instances'. SSH into the master server. If SSH is not enabled, wait for some time. Once you're connected to the master server, execute the following command (the same command will be provided in the quest): 'hdfs dfs -cp gs://cloud-training/gsp323/data.txt /data.txt##
+//Once created the cluster, go to the Dataproc cluster's details, then navigate to 'VM Instances'. SSH into the master server. If SSH is not enabled, wait for some time. Once you're connected to the master server, execute the following command (the same command will be provided in the quest)
+ 
+hdfs dfs -cp gs://cloud-training/gsp323/data.txt /data.txt
 
 
 Now submit the jobs as per the quest, change the values as per the quest 
@@ -102,20 +104,25 @@ gsutil cp result.json gs://ProjectID-marking/task3-gcs-994.result
 
 ### TASK:4 ####
 
+Run the below command in cloud shell
 
- Run the below command in cloud shell
 export GOOGLE_CLOUD_PROJECT=$(gcloud config get-value core/project)
+
 gcloud iam service-accounts create my-natlang-sa --display-name "my natural language service account"
 
 gcloud iam service-accounts keys create ~/key.json \
   --iam-account my-natlang-sa@${GOOGLE_CLOUD_PROJECT}.iam.gserviceaccount.com
 
 //change the key.json file path based on the output
+
 export GOOGLE_APPLICATION_CREDENTIALS="/home/student_00_d2521eee482/key.json"
 
 //Change the content as per the question 
+
 gcloud ml language analyze-entities --content="Old Norse texts portray Odin as one-eyed and long-bearded, frequently wielding a spear named Gungnir and wearing a cloak and a broad hat'." > result.json
+
 //verify result.json using cat command  # cat result.json
+
 gsutil cp result.json gs://ProjectID-marking/task4-cnl-941.result
 
 
